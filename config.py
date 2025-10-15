@@ -1,0 +1,2 @@
+DOMAIN_NAME = "..."
+CALLBACK_ROUTE = "/"

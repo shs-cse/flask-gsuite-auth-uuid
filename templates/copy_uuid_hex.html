@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copy Code for Discord</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .mono {
+            font-family: 'Source Code Pro', monospace;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+    <!-- Main container for vertical and horizontal centering -->
+    <div class="flex items-center justify-center min-h-screen">
+        <div class="text-center p-8 max-w-xl mx-auto w-full">
+            <!-- Main heading -->
+            <h1 class="text-3xl md:text-5xl font-bold mb-8">
+                Please copy &amp; paste this code into the Discord's dialog box
+            </h1>
+            <!-- Code container -->
+            <div class="flex flex-col sm:flex-row items-center justify-center sm:space-x-4 space-y-4 sm:space-y-0 bg-gray-200 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                <code id="hexCode" class="mono text-xl md:text-3xl text-green-500 break-all p-2">
+                    <!-- Your Flask backend will replace this with a 32-char hex code -->
+                    {{ uuid_hex }}
+                </code>
+                <button id="copyButton" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg text-lg transition-all transform hover:scale-105 w-full sm:w-28 flex-shrink-0">
+                    Copy
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const copyButton = document.getElementById('copyButton');
+        const hexCodeElement = document.getElementById('hexCode');
+
+        copyButton.addEventListener('click', () => {
+            const hexCode = hexCodeElement.textContent.trim();
+            
+            // Create a temporary textarea to perform the copy command
+            const textArea = document.createElement('textarea');
+            textArea.value = hexCode;
+
+            // Make the textarea non-editable and invisible
+            textArea.style.position = 'absolute';
+            textArea.style.left = '-9999px';
+            textArea.setAttribute('readonly', '');
+
+            document.body.appendChild(textArea);
+            textArea.select();
+
+            try {
+                // Execute the copy command
+                document.execCommand('copy');
+                
+                // Provide visual feedback
+                copyButton.textContent = 'Copied!';
+                copyButton.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+                copyButton.classList.add('bg-green-600');
+                
+                // Revert the button text after 2 seconds
+                setTimeout(() => {
+                    copyButton.textContent = 'Copy';
+                    copyButton.classList.remove('bg-green-600');
+                    copyButton.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                }, 2000);
+
+            } catch (err) {
+                console.error('Oops, unable to copy', err);
+                copyButton.textContent = 'Failed!';
+                 setTimeout(() => {
+                    copyButton.textContent = 'Copy';
+                }, 2000);
+            }
+
+            document.body.removeChild(textArea);
+        });
+    </script>
+</body>
+</html>
+
