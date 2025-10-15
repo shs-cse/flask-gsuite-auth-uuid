@@ -21,9 +21,9 @@ We will mainly follow [this medium article](https://medium.com/@kawsarlog/from-f
 
 
 # Step 1: Clone Repo
-- Create a folder (say `my-flask-hello-world`) and git clone this repo
+- Create a folder (say `my-flask-auth`) and git clone this repo
     ```sh
-    mkdir my-flask-hello-world && cd "$_" && git clone https://github.com/shs-cse/flask-hello-world .
+    mkdir my-flask-auth && cd "$_" && git clone https://github.com/shs-cse/flask-gsuite-auth-uuid .
     ```
 
 # Step 2: Run Installation Script
